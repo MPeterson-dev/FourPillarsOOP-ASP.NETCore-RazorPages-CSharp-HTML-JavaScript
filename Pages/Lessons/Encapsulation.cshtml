@@ -1,0 +1,69 @@
+﻿@page
+@model OOP_Four_Pillars.Pages.Lessons.EncapsulationModel
+
+    <h1>Encapsulation</h1>
+    <p>Encapsulation keeps an object in a valid state by making it enforce its own rules.</p>
+    <button type="button"
+        id="simple-toggle"
+        class="btn btn-outline-primary"
+        aria-controls="simple-example"
+        aria-expanded="false"
+        >Simple</button>
+
+    <button type="button"
+            id="complex-toggle"
+            class="btn btn-outline-primary"
+            aria-controls="complex-example"
+            aria-expanded="false"
+            >Complex</button>
+
+    <section id="simple-example" class="mt-3" hidden>
+    
+    <p>A gift card will Encapsulate Approving or Declining before reducing the balance.</p>
+
+    <ul>
+        <li>Starting Balance: $@Model.StartingBalance</li>
+        <li>$10 purchase: @(Model.FirstPurchaseSucceeded ? "Approved" : "Declined")</li>
+        <li>$20 purchase: @(Model.SecondPurchaseSucceeded ? "Approved" : "Declined")</li>
+        <li>Remaining balance: $@Model.RemainingBalance</li>
+    
+    </ul>
+    </section>
+
+    <section id="complex-example" class="mt-3" hidden>
+        <h1>Updating a Restaurant order.</h1>
+        <p>A restaurant order Encapsulates an order being marked as "placed" before it can be marked as "ready".</p>
+
+        <ul>
+            <li>Early attempt to mark ready: @(Model.MarkedReadyTooEarly ? "Accepted" : "Rejected")</li>
+            <li>Status after first attempt: @Model.StatusAfterEarlyAttempt</li>
+            <li>Status after prepartion and a second attempt: @Model.FinalOrderStatus</li>
+        </ul>
+
+        <p>Callers can read <code>Status</code>. The order itself controls changes through <code>TryStartPreparing()</code> and <code>TryMarkReady()</code>.
+            </p>
+    </section>
+
+    @section Scripts{
+        <script>
+            const exampleButtons = [
+                document.getElementById("simple-toggle"),
+                document.getElementById("complex-toggle")
+            ];
+
+            exampleButtons.forEach(button => {
+                button.addEventListener("click", () => {
+                    const wasOpen = button.getAttribute("aria-expanded") === "true";
+
+                    exampleButtons.forEach(exampleButton => {
+                        const sectionId = exampleButton.getAttribute("aria-controls");
+                        const section = document.getElementById(sectionId);
+                        const shouldShow = exampleButton === button && !wasOpen;
+
+                        section.hidden = !shouldShow;
+                        exampleButton.setAttribute("aria-expanded", String(shouldShow));
+                    });
+                });
+            });
+        </script>
+}
