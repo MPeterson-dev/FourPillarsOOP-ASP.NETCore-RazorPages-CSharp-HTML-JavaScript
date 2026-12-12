@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - OOP_Four_Pillars</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/OOP_Four_Pillars.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="lesson-layout">        
+        <nav class="lesson-sidebar" aria-label="Lessons">
+            <h2 class="h5">Lessons</h2>
+            
+            <div class="list-group">
+            
+                <a class="list-group-item list-group-item-action" asp-page="/Index">Overview</a>
+            
+                <a class="list-group-item list-group-item-action" asp-page="/Lessons/Inheritance">Inheritance</a>
+            
+            </div>
+        </nav>
+        
+        <!-- RenderBody is where Razor inserts the current pages content -->
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

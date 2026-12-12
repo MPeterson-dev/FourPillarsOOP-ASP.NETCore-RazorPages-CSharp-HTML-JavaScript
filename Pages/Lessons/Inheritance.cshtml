@@ -1,0 +1,102 @@
+﻿@page
+@model OOP_Four_Pillars.Pages.Lessons.InheritanceModel
+
+<h1>Inheritance</h1>
+<p>Inheritance lets a derived class reuse and extend behavior from a base class.</p>
+
+<button type="button"
+        id="simple-toggle"
+        class="btn btn-outline-primary"
+        aria-controls="simple-example"
+        aria-expanded="false">
+    Simple
+</button>
+
+<button type="button"
+        id="complex-toggle"
+        class="btn btn-outline-primary"
+        aria-controls="complex-example"
+        aria-expanded="false">
+    Complex
+</button>
+
+<section id="simple-example" class="mt-3" hidden>
+    <h2>Dog (derived class) inherits from Animal (base class)</h2>
+
+    <pre><code>public class Animal
+{
+    public void Eat()
+    {
+        Console.WriteLine("Eating function called.");
+    }
+}
+
+public class Dog : Animal
+{
+    public void Speak()
+    {
+        Console.WriteLine("Woof!");
+    }
+}</code></pre>
+
+    <h3>Program Execution</h3>
+
+    <pre><code>var dog = new Dog();
+dog.Eat();
+dog.Speak();</code></pre>
+
+    <p>A dog can call <code>Eat()</code> because <code>Dog</code> inherits it from <code>Animal</code>.</p>
+</section>
+
+<section id="complex-example" class="mt-3" hidden>
+    <h2>Patient Visits</h2>
+
+    <h3>Program Execution</h3>
+    <pre><code>var johnVisit = new CheckupVisit{
+        FirstName = "John",
+        LastName= "Doe",
+        ReasonForVisit = "Annual Checkup",
+        IsFirstVisist = true
+    };
+
+    var janeVisit = new FollowUpVisit{
+        FirstName = "Jane",
+        LastName= "Doe",
+        ReasonForVisit = "Review lab results",
+        PreviousVisitDate = new DateOnly(2026, 12, 1)
+    };
+    </code></pre>
+
+    <h3>CheckupVisit Class</h3>
+    <pre><code>public class CheckupVisit: PatientVisit
+        {
+            public DateOnly PreviousVisitDate { get; set; }
+        }
+    </code></pre>
+    <p> Both visit types inherit the patient's name, the reason for the visit, and <code>GetVisitSummary()</code>. 
+        Each derived class adds a detail specific to that type of visit. </p>
+</section>
+
+@section Scripts {
+    <script>
+        const exampleButtons = [
+            document.getElementById("simple-toggle"),
+            document.getElementById("complex-toggle")
+        ];
+
+        exampleButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                const wasOpen = button.getAttribute("aria-expanded") === "true";
+
+                exampleButtons.forEach(exampleButton => {
+                    const sectionId = exampleButton.getAttribute("aria-controls");
+                    const section = document.getElementById(sectionId);
+                    const shouldShow = exampleButton === button && !wasOpen;
+
+                    section.hidden = !shouldShow;
+                    exampleButton.setAttribute("aria-expanded", String(shouldShow));
+                });
+            });
+        });
+    </script>
+}

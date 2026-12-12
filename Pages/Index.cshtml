@@ -1,0 +1,19 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <!-- Razor Expression instead of hard coding the Heading -->
+    <h1 class="display-4">@Model.Heading</h1>
+    <ul>
+        @foreach (var pillar in Model.Pillars)
+        {
+            <li>
+            <strong>@pillar.Name</strong>
+            <p>@pillar.Description</p>
+            </li>
+        }        
+    </ul>    
+ </div>
