@@ -21,61 +21,134 @@
 </button>
 
 <section id="simple-example" class="mt-3" hidden>
-    <h2>Dog (derived class) inherits from Animal (base class)</h2>
-
-    <pre><code>public class Animal
-{
-    public void Eat()
+    <h2>Dog inherits from Animal</h2>
+    <p>
+        We create a dog and ask it to eat and speak. Eating is something all
+        animals do, so we define <code>Eat()</code> in
+        <code>Animal</code> class. The <code>Dog</code> class inherits that method
+        and adds <code>Speak()</code> so it can bark. All animals eat but not all animals speak (fish, snake, etc.)
+    </p>
+    <h3>Animal Class</h3>
+        <pre><code>public class Animal
     {
-        Console.WriteLine("Eating function called.");
-    }
-}
-
-public class Dog : Animal
-{
-    public void Speak()
+        public void Eat()
+        {
+            Console.WriteLine("Eating function called.");
+        }
+    }</code></pre>
+    
+        <h3>Dog Class</h3>
+        <pre><code>public class Dog : Animal
     {
-        Console.WriteLine("Woof!");
-    }
-}</code></pre>
+        public void Speak()
+        {
+            Console.WriteLine("Woof!");
+        }
+    }</code></pre>
+    
+        <h3>Cow Class</h3>
+        <pre><code>public class Cow : Animal
+    {
+        public void Speak()
+        {
+            Console.WriteLine("Mooooooo!");
+        }
+    }</code></pre>
 
     <h3>Program Execution</h3>
-
     <pre><code>var dog = new Dog();
         dog.Eat();
         dog.Speak();</code></pre>
+        
+     <pre><code>var cow = new Cow();
+        cow.Eat();
+        cow.Speak();</code></pre>
 
-    <p>A dog can call <code>Eat()</code> because <code>Dog</code> inherits it from <code>Animal</code>.</p>
+    <p>We do not need to add .Eat() to Dog or Cow class because they inherit it. A dog can call <code>Eat()</code> because <code>Dog</code> inherits it from <code>Animal</code>. A cow can call <code>Eat()</code> because <code>Cow</code> inherits it from <code>Animal</code>.</p>
 </section>
 
 <section id="complex-example" class="mt-3" hidden>
-    <h2>Patient Visits</h2>
+    <h2>Car and Motorcycle inherit brand and starting an engine from Vehicle class.</h2>
+    <p>
+        A car is a type of vehicle, so <code>Car</code> inherits
+        <code>Brand</code> and <code>StartEngine()</code> from <code>Vehicle</code>.
+        When we construct a new vehicle, the <code>Vehicle</code> constructor
+        stores the brand and the <code>Car</code> constructor stores the door count.
+        The car uses the inherited <code>StartEngine()</code>.
+    </p>
 
-    <h3>Program Execution</h3>
-    <pre><code>var johnVisit = new CheckupVisit{
-        FirstName = "John",
-        LastName= "Doe",
-        ReasonForVisit = "Annual Checkup",
-        IsFirstVisist = true
-    };
+    <h2>Vehicle Class</h2>
 
-    var janeVisit = new FollowUpVisit{
-        FirstName = "Jane",
-        LastName= "Doe",
-        ReasonForVisit = "Review lab results",
-        PreviousVisitDate = new DateOnly(2026, 12, 1)
-    };
-    </code></pre>
+    <pre><code>public class Vehicle
+    {
+        public string Brand { get; }
 
-    <h3>CheckupVisit Class</h3>
-    <pre><code>public class CheckupVisit: PatientVisit
+        public Vehicle(string brand)
         {
-            public DateOnly PreviousVisitDate { get; set; }
+            Brand = brand;
         }
+
+        public string StartEngine()
+        {
+            return $"{Brand} engine started.";
+        }
+
+    }</code></pre>
+    <pre><code>private class Car : Vehicle
+    {
+        public int NumberOfDoors { get; }
+        
+        public Car(string brand, int doors) : base(brand)
+        {
+            NumberOfDoors = doors;
+        }
+        
+    }
+ private class Motorcycle : Vehicle
+     {
+         public int NumberOfTires { get; }
+
+         public Motorcycle(string brand, int tires) : base(brand)
+         {
+             NumberOfTires = tires;
+         }
+
+     }    
     </code></pre>
-    <p> Both visit types inherit the patient's name, the reason for the visit, and <code>GetVisitSummary()</code>. 
-        Each derived class adds a detail specific to that type of visit. </p>
-</section>
+        
+            <h3>Program Execution: Two examples</h3>
+            <pre><code>var myCar = new Car("Toyota", 4);
+        
+            CarDetails = $"Brand: {myCar.Brand}, Doors: {myCar.NumberOfDoors}";
+            EngineResult = myCar.StartEngine();
+            </code></pre>        
+            <h3>Code output</h3>
+            <ul>
+                <li>@Model.CarDetails</li>
+                <li>@Model.EngineResult</li>
+            </ul>
+
+            <pre><code>var myMotorcycle = new Motorcycle("Harley", 2);
+                
+             MotorcycleDetails = $"Brand: {myMotorcycle.Brand}, Tires: {myMotorcycle.NumberOfTires}";
+             MotorcycleEngineResult = myMotorcycle.StartEngine();
+                    </code></pre>                
+            <h3>Code output</h3>
+            <ul>
+                <li>@Model.MotorcycleDetails</li>
+                <li>@Model.MotorcycleEngineResult</li>
+            </ul>
+            <p>
+                We define <code>StartEngine()</code> once in the <code>Vehicle</code>
+                class. Both <code>Car</code> and <code>Motorcycle</code> inherit StartEngine()
+                method and the <code>Brand</code> property. When we create the Toyota
+                and the Harley, each derived class passes its brand to the
+                <code>Vehicle</code> constructor through <code>base(brand)</code>
+                and sets its own door count. When we call <code>StartEngine()</code>
+                on each object, the same inherited method uses that object's brand
+                to produce a different message.
+            </p>
+        </section>
 
 @section Scripts {
     <script>
