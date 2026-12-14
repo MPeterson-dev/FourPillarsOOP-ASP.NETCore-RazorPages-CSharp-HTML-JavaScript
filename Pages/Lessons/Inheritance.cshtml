@@ -64,11 +64,17 @@
         cow.Eat();
         cow.Speak();</code></pre>
 
+    <h3>Code Output</h3>
+    <ul>
+        <li>Dog: @Model.DogResult</li>
+        <li>Cow: @Model.CowResult</li>
+    </ul>
+
     <p>We do not need to add .Eat() to Dog or Cow class because they inherit it. A dog can call <code>Eat()</code> because <code>Dog</code> inherits it from <code>Animal</code>. A cow can call <code>Eat()</code> because <code>Cow</code> inherits it from <code>Animal</code>.</p>
 </section>
 
 <section id="complex-example" class="mt-3" hidden>
-    <h2>Car and Motorcycle inherit brand and starting an engine from Vehicle class.</h2>
+    <h3>Car and Motorcycle inherit brand and starting an engine from Vehicle class.</h3>
     <p>
         A car is a type of vehicle, so <code>Car</code> inherits
         <code>Brand</code> and <code>StartEngine()</code> from <code>Vehicle</code>.
@@ -77,7 +83,7 @@
         The car uses the inherited <code>StartEngine()</code>.
     </p>
 
-    <h2>Vehicle Class</h2>
+    <h3>Vehicle Class</h3>
 
     <pre><code>public class Vehicle
     {
@@ -142,7 +148,7 @@
                 We define <code>StartEngine()</code> once in the <code>Vehicle</code>
                 class. Both <code>Car</code> and <code>Motorcycle</code> inherit StartEngine()
                 method and the <code>Brand</code> property. When we create the Toyota
-                and the Harley, each derived class passes its brand to the
+                and Harley vehciles, each derived class passes its brand to the
                 <code>Vehicle</code> constructor through <code>base(brand)</code>
                 and sets its own door count. When we call <code>StartEngine()</code>
                 on each object, the same inherited method uses that object's brand

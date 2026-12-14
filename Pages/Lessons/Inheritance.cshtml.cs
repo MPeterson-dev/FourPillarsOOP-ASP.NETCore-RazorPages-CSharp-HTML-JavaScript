@@ -1,9 +1,14 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
-
+using OOP_Four_Pillars.Models;
 namespace OOP_Four_Pillars.Pages.Lessons;
 
 public class InheritanceModel : PageModel
 {
+    //Simple example Dog and Cow
+    public string DogResult { get; private set; } = "";
+    public string CowResult { get; private set; } = "";
+
+    //Complex example Car and Motorcycle
     public string CarDetails { get; private set; } = "";
     public string EngineResult { get; private set; } = "";
 
@@ -12,6 +17,12 @@ public class InheritanceModel : PageModel
 
     public void OnGet()
     {
+        var dog = new Dog();
+        var cow = new Cow();
+
+        DogResult = $"{dog.Eat()} {dog.Speak()}";
+        CowResult = $"{cow.Eat()} {cow.Speak()}";
+
         var myCar = new Car("Toyota", 4);
 
         CarDetails = $"Brand: {myCar.Brand}, Doors: {myCar.NumberOfDoors}";

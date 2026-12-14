@@ -1,0 +1,24 @@
+﻿@page
+@model OOP_Four_Pillars.Pages.Lessons.AbstractionModel
+
+<h1>Abstraction</h1>
+<p>
+    A concept that hides implementation details and exposes only essential functionality. It focuses on what an object does rather than how it performs an operation.
+</p>
+
+<h2>Ordering Food</h2>
+<p>
+    A customer orders a cheeseburger. The restaurant checks its menu
+    and tells the customer whether the order was accepted. The caller
+    only needs to pass the name of the item to <code>OrderFood()</code>.
+</p>
+
+<h3>Program Execution</h3>
+<pre><code>var restaurant = new Restaurant();
+OrderResult = restaurant.OrderFood("Cheeseburger");</code></pre>
+
+<h3>Code Output</h3>
+<p>@Model.OrderResult</p>
+
+<p>Abstraction is utilized to hide the method details. A customer can just "order" without knowing how the food is made. 
+   The page knows the name of the method. The class owns the logic for processing it. </p>
