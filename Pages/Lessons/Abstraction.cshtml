@@ -6,6 +6,23 @@
     A concept that hides implementation details and exposes only essential functionality. It focuses on what an object does rather than how it performs an operation.
 </p>
 
+<button type="button"
+    id="simple-toggle"
+    class="btn btn-outline-primary"
+    aria-controls="simple-example"
+    aria-expanded="false">
+    Simple
+</button>
+
+<button type="button"
+        id="complex-toggle"
+        class="btn btn-outline-primary"
+        aria-controls="complex-example"
+        aria-expanded="false">
+    Complex
+</button>
+
+<section id="simple-example" class="mt-3" hidden>
 <h2>Ordering Food</h2>
 <p>
     A customer orders a cheeseburger. The restaurant checks its menu
@@ -19,6 +36,73 @@ OrderResult = restaurant.OrderFood("Cheeseburger");</code></pre>
 
 <h3>Code Output</h3>
 <p>@Model.OrderResult</p>
+</section>
+<section id="complex-example" class="mt-3" hidden>
+    <h2>Looking Up a Lab Result</h2>
+    <p>
+        A clinician opens John Doe's chart and requests a lab result.
+        The page passes his patient ID to <code>GetLabResult()</code>.
+        The provider handles the lookup and returns a message the page can display.
+    </p>
 
-<p>Abstraction is utilized to hide the method details. A customer can just "order" without knowing how the food is made. 
-   The page knows the name of the method. The class owns the logic for processing it. </p>
+    <h3>ILabResultProvider Interface</h3>
+    <pre><code>public interface ILabResultProvider
+{
+    string GetLabResult(string patientId);
+}</code></pre>
+
+    <h3>SampleLabResultProvider Class</h3>
+    <pre><code>public class SampleLabResultProvider : ILabResultProvider
+{
+    public string GetLabResult(string patientId)
+    {
+        if (patientId == "P-101")
+        {
+            return "John Doe | Blood type: O positive";
+        }
+
+        return "No lab result found.";
+    }
+}</code></pre>
+
+    <h3>Program Execution</h3>
+    <pre><code>ILabResultProvider labResults = new SampleLabResultProvider();
+    LabResultMessage = labResults.GetLabResult("P-101");</code></pre>
+
+    <h3>Code Output</h3>
+    <p>@Model.LabResultMessage</p>
+</section>
+<p>
+    Abstraction gives the caller a simple way to request an action while
+    hiding the steps that make it happen. Think of a customer ordering a
+    cheeseburger. They tell the restaurant what they want, and the restaurant
+    handles checking the menu and accepting the order. In our example, the
+    page model calls <code>OrderFood("Cheeseburger")</code> and receives a
+    message to display. The <code>Restaurant</code> class owns the ordering
+    logic. If we later move the menu from an array to a database, the page
+    model can still make the same call as long as the method keeps its
+    promise to accept an item name and return an order result.
+</p>
+@section Scripts {
+    <script>
+        const exampleButtons = [
+            document.getElementById("simple-toggle"),
+            document.getElementById("complex-toggle")
+        ];
+
+        exampleButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                const wasOpen = button.getAttribute("aria-expanded") === "true";
+
+                exampleButtons.forEach(exampleButton => {
+                    const sectionId = exampleButton.getAttribute("aria-controls");
+                    const section = document.getElementById(sectionId);
+                    const shouldShow = exampleButton === button && !wasOpen;
+
+                    section.hidden = !shouldShow;
+                    exampleButton.setAttribute("aria-expanded", String(shouldShow));
+                });
+            });
+        });
+    </script>
+}
