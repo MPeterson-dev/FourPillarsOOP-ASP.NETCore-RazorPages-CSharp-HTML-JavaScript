@@ -1,4 +1,134 @@
 ﻿@page
 @model OOP_Four_Pillars.Pages.Lessons.PolymorphismModel
-@{
+
+<h1>Polymorphism</h1>
+<p>
+    Polymorphism lets us make the same method call
+    through a shared type and get behavior specific to each object.
+</p>
+
+<button type="button"
+        id="simple-toggle"
+        class="btn btn-outline-primary"
+        aria-controls="simple-example"
+        aria-expanded="false">
+    Simple
+</button>
+
+<button type="button"
+        id="complex-toggle"
+        class="btn btn-outline-primary"
+        aria-controls="complex-example"
+        aria-expanded="false">
+    Complex
+</button>
+
+<section id="simple-example" class="mt-3" hidden>
+    <h2>Asking Animals to Speak</h2>
+    <p>
+        We put a dog and a cow in an array of <code>Animal</code> objects.
+        The loop asks each animal to speak. The dog barks, and the cow moos.
+        C# uses the version of <code>Speak()</code> that belongs to the
+        object it is working with.
+    </p>
+
+    <h3>Animal, Dog, and Cow Classes</h3>
+    <pre><code>private class Animal
+{
+    public virtual string Speak() =&gt; "Animal sound";
+}
+
+private class Dog : Animal
+{
+    public override string Speak() =&gt; "Woof!";
+}
+
+private class Cow : Animal
+{
+    public override string Speak() =&gt; "Mooooooo!";
+}</code></pre>
+
+    <h3>Program Execution</h3>
+    <pre><code>Animal[] animals = { new Dog(), new Cow() };
+
+foreach (Animal animal in animals)
+{
+    AnimalSounds.Add(animal.Speak());
+}</code></pre>
+
+    <h3>Code Output</h3>
+    <ul>
+        @foreach (string sound in Model.AnimalSounds)
+        {
+            <li>@sound</li>
+        }
+    </ul>
+</section>
+
+<section id="complex-example" class="mt-3" hidden>
+    <h2>Handing Off Restaurant Orders</h2>
+    <p>
+        Two orders are ready. The kitchen asks each order for its handoff
+        instructions. A pickup order goes on the shelf, and a delivery
+        order goes to the driver. Both order types implement
+        <code>IOrderHandoff</code>, so the kitchen can use the same call
+        for either one.
+    </p>
+
+    <h3>IOrderHandoff Interface</h3>
+    <pre><code>private interface IOrderHandoff
+{
+    string GetHandoffInstructions();
+}</code></pre>
+
+    <h3>PickupOrder and DeliveryOrder Classes</h3>
+    <pre><code>private class PickupOrder : IOrderHandoff
+{
+    public string GetHandoffInstructions() =&gt; "Place the order on the pickup shelf.";
+}
+
+private class DeliveryOrder : IOrderHandoff
+{
+    public string GetHandoffInstructions() =&gt; "Hand the order to the delivery driver.";
+}</code></pre>
+
+    <h3>Program Execution</h3>
+    <pre><code>IOrderHandoff[] orders = { new PickupOrder(), new DeliveryOrder() };
+
+foreach (IOrderHandoff order in orders)
+{
+    HandoffInstructions.Add(order.GetHandoffInstructions());
+}</code></pre>
+
+    <h3>Code Output</h3>
+    <ul>
+        @foreach (string instruction in Model.HandoffInstructions)
+        {
+            <li>@instruction</li>
+        }
+    </ul>
+</section>
+
+@section Scripts {
+    <script>
+        const exampleButtons = [
+            document.getElementById("simple-toggle"),
+            document.getElementById("complex-toggle")
+        ];
+
+        exampleButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                const wasOpen = button.getAttribute("aria-expanded") === "true";
+
+                exampleButtons.forEach(exampleButton => {
+                    const sectionId = exampleButton.getAttribute("aria-controls");
+                    const section = document.getElementById(sectionId);
+                    const shouldShow = exampleButton === button && !wasOpen;
+
+                    section.hidden = !shouldShow;
+                    exampleButton.setAttribute("aria-expanded", String(shouldShow));
+                });
+            });
+        });
+    </script>
 }
